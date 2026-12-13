@@ -6,7 +6,7 @@ GitHub Pages only serves static files, so run this on a Node host (for example R
 1. Push these files to a GitHub repository.
 2. In Render: New > Web Service > connect the repository.
 3. Build command: `npm install`. Start command: `npm start`.
-4. Add environment variables: APP_USER, APP_PASSWORD, SMTP_HOST, SMTP_PORT (SMTP_USER and SMTP_PASS are optional).
+4. Add environment variables: APP_USER, APP_PASSWORD. SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASS are optional defaults; the host and port can also be entered in the page.
 
 ## Run locally
     cp .env.example .env    # edit the values
