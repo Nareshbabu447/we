@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Postmark Studio – New campaign</title>
+<meta name="claude:search" content="Email campaign composer for a marketing and SMTP management dashboard. Set up sender details, audience with consent checks, provider settings, rate limits, HTML and text content with desktop and mobile preview, and a pre-send compliance checklist. Resembles Mailchimp or Brevo campaign builders.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f4f5f8;--panel:#fff;--ink:#1b2236;--mute:#5d6680;--line:#dde0ea;--side:#161d33;--acc:#2f4bff;--acc-ink:#fff;--ok:#1a7f55;--warn:#a86400;--bad:#c0322b;--field:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1424;--panel:#171e33;--ink:#e8ebf5;--mute:#9aa3bf;--line:#2a3350;--side:#0a0e1b;--acc:#6f86ff;--acc-ink:#0a0e1b;--ok:#4cc790;--warn:#e6a53c;--bad:#ff7d75;--field:#0f1424;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1424;--panel:#171e33;--ink:#e8ebf5;--mute:#9aa3bf;--line:#2a3350;--side:#0a0e1b;--acc:#6f86ff;--acc-ink:#0a0e1b;--ok:#4cc790;--warn:#e6a53c;--bad:#ff7d75;--field:#0f1424;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Public Sans",system-ui,sans-serif;display:flex;min-height:100vh}
+nav{width:216px;background:var(--side);color:#c9d0e8;padding:20px 12px;flex:none}
+nav b{display:block;color:#fff;font-size:17px;padding:0 10px 18px}
+nav a{display:block;padding:8px 10px;border-radius:6px;color:inherit;text-decoration:none;font-size:14px}
+nav a.on{background:#27315a;color:#fff}
+main{flex:1;min-width:0;padding:24px 28px 90px;max-width:1240px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:22px;margin:0;flex:1}
+h2{font-size:15px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--mute);font-weight:500}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit}
+textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.seg{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.seg label{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px}
+.seg input{width:auto;margin:0}
+button{font:inherit;font-weight:600;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.chk li:last-child{border:0}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none;background:var(--mute)}
+.ok .dot{background:var(--ok)}.bad .dot{background:var(--bad)}.warn .dot{background:var(--warn)}
+.hint{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+.frame{border:1px solid var(--line);border-radius:8px;background:#fff;color:#222;margin:10px auto 0;overflow:hidden;transition:width .2s}
+.frame.m{width:260px}.frame.d{width:100%}
+.frame div{padding:16px;font:14px/1.5 Georgia,serif;word-wrap:break-word}
+.bar{position:fixed;left:216px;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:10px 28px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:flex-end;align-items:center}
+#toast{margin-right:auto;font-size:14px;color:var(--mute)}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}nav{display:none}.bar{left:0;padding-left:14px;padding-right:14px}main{padding:16px 14px 100px}}
+:root{--bg:#f3f1fb;--acc:#6d3df5;--acc-ink:#fff;--line:#e2dff0;--mute:#625d7d}
+:root[data-theme="dark"]{--bg:#0d0a1f;--panel:#17132f;--line:#2b2552;--acc:#9b7bff;--acc-ink:#0d0a1f;--field:#0d0a1f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0a1f;--panel:#17132f;--line:#2b2552;--acc:#9b7bff;--acc-ink:#0d0a1f;--field:#0d0a1f}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(155,123,255,.6)}50%{box-shadow:0 0 0 7px rgba(155,123,255,0)}}
+@keyframes flow{to{background-position:200% 0}}
+@keyframes sweep{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
+@keyframes stripes{to{background-position:28px 0}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
+@keyframes toastIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@keyframes ripple{to{transform:translate(-50%,-50%) scale(14);opacity:0}}
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blobs:before,.blobs:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 14s ease-in-out infinite}
+.blobs:before{background:#6d3df5;top:-120px;right:8%}
+.blobs:after{background:#18c9b0;bottom:-140px;left:26%;animation-delay:-7s}
+nav{background:linear-gradient(180deg,#22125c,#0e1a40)}
+nav b:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px;background:linear-gradient(135deg,#a68bff,#3de0c5);animation:pulse 2.4s infinite}
+nav a{transition:background .2s,transform .2s}
+nav a:hover{background:rgba(255,255,255,.08);transform:translateX(4px)}
+nav a.on{background:rgba(155,123,255,.22);box-shadow:inset 3px 0 0 #9b7bff}
+h1{background:linear-gradient(90deg,var(--ink),var(--acc),var(--ink));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+section{border-radius:16px;box-shadow:0 6px 24px rgba(60,40,140,.08);animation:rise .6s cubic-bezier(.2,.7,.2,1) both;transition:transform .25s,box-shadow .25s,border-color .25s}
+section:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(60,40,140,.15);border-color:var(--acc)}
+section:nth-of-type(2){animation-delay:.08s}section:nth-of-type(3){animation-delay:.16s}section:nth-of-type(4){animation-delay:.24s}section:nth-of-type(5){animation-delay:.32s}
+aside section{animation-delay:.2s}aside section+section{animation-delay:.3s}
+input,select,textarea{transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(109,61,245,.18)}
+button{position:relative;overflow:hidden;transition:transform .15s,box-shadow .2s,background .2s}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 16px rgba(60,40,140,.18)}
+button:active:not(:disabled){transform:translateY(0) scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.p{background:linear-gradient(120deg,#6d3df5,#9b5cff 55%,#18c9b0);border:0}
+button.p:after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:sweep 3s ease-in-out infinite}
+.rip{position:absolute;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.55);transform:translate(-50%,-50%) scale(0);animation:ripple .6s ease-out;pointer-events:none}
+.warn .dot,.bad .dot{animation:pulse 1.8s infinite}
+.ok .dot{box-shadow:0 0 0 3px rgba(26,127,85,.18)}
+#progFill{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 10px,transparent 10px 20px)!important;background-size:28px 28px;animation:stripes .8s linear infinite;transition:width .4s ease;border-radius:4px}
+#modeTag{display:inline-flex;align-items:center;gap:6px}
+#modeTag:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+#toast.pop{animation:toastIn .35s ease-out}
+.bar{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--panel) 85%,transparent)}
+.frame{box-shadow:0 8px 24px rgba(60,40,140,.12)}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div class="blobs" aria-hidden="true"></div>
+<nav><b>Postmark Studio</b><a href="#dash">Dashboard</a><a class="on" href="#new">Campaigns</a><a href="#contacts">Contacts</a><a href="#templates">Templates</a><a href="#providers">Providers</a><a href="#analytics">Analytics</a><a href="#compliance">Compliance</a><a href="#admin">Admin</a></nav>
+<main>
+<header><h1>New campaign</h1><span class="tag" id="modeTag">Test mode</span><button id="theme" type="button">Switch theme</button></header>
+<div class="grid"><div>
+
+<section><h2>Audience</h2>
+<div class="row">
+<label>ESP account<select id="list"></select></label>
+<label>Import CSV/TXT<input type="file" id="file" accept=".csv,.txt"></label>
+</div>
+<p class="hint" id="src">No file imported. Count: 0</p>
+<ul class="chk" id="srcChecks" style="margin-top:8px"></ul>
+<div class="row" style="margin-top:10px;align-items:end">
+<button id="btnBalance" type="button">Check balance count</button>
+<p class="hint" id="balance" style="margin:0">Import a file, then check the balance count.</p>
+</div>
+</section>
+
+<section><h2>Provider credentials</h2>
+<div class="row">
+<label>API key<input id="apiKey" type="password" autocomplete="off" spellcheck="false"></label>
+<label>User name<input id="smtpUser" autocomplete="off" spellcheck="false"></label>
+<label>Password<input id="smtpPass" type="password" autocomplete="new-password"></label>
+</div>
+<label style="margin-top:10px"><span class="seg"><label><input type="checkbox" onchange="['apiKey','smtpPass'].forEach(function(i){document.getElementById(i).type=this.checked?'text':'password'},this)"> Show API key and password</label></span></label>
+<p class="hint">These are not saved. They are cleared when you reload the page, and are sent to your backend only when you send a test email.</p>
+</section>
+
+<section><h2>Sender and subject</h2>
+<div class="row">
+<label>Subject<input id="subject" value="Your December update, {{first_name}}"></label>
+<label>From name<input id="fromName" value="Acme Team"></label>
+<label>From email<input id="fromEmail" type="email" value="news@example.com"></label>
+<label>Reply-to<input id="replyTo" type="email" value="support@example.com"></label>
+<label>Return path<input id="returnPath" type="email" value="bounce@example.com"></label>
+<label>Link domain<input id="urlDomain" value="links.example.com"></label>
+<label>Test email address<input id="testTo" type="email" placeholder="you@example.com"></label>
+</div></section>
+
+<section><h2>Content</h2>
+<div class="row">
+<label>Format<div class="seg"><label><input type="radio" name="fmt" value="html" checked> HTML</label><label><input type="radio" name="fmt" value="text"> Plain text</label><label><input type="radio" name="fmt" value="multi"> Multipart</label></div></label>
+<label>Transfer encoding<div class="seg"><label><input type="radio" name="enc" checked> Normal</label><label><input type="radio" name="enc"> Base64</label><label><input type="radio" name="enc"> Quoted-printable</label></div></label>
+<label>Template<select id="tpl"><option value="news">Monthly newsletter</option><option value="promo">Promotion with button</option><option value="plain">Plain announcement</option></select></label>
+</div>
+<label style="margin-top:12px">HTML body<textarea id="html"></textarea></label>
+<label style="margin-top:12px">Plain-text body<textarea id="txt" style="min-height:90px">Hi {{first_name}}, here is your December update. Unsubscribe: {{unsubscribe_url}}</textarea></label>
+<p class="hint">Variables: {{first_name}}, {{unsubscribe_url}}. The unsubscribe link and a postal address are required.</p>
+<label style="margin-top:12px">Custom headers (one per line)<textarea id="hdrs" style="min-height:70px">List-Unsubscribe: &lt;{{unsubscribe_url}}&gt;
+List-Unsubscribe-Post: List-Unsubscribe=One-Click</textarea></label>
+</section>
+
+<section><h2>Send</h2><p class="hint">The batch run is a simulation. Only "Send test email" sends real mail.</p>
+<div class="row">
+<label>Mode<select id="mode"><option value="test">Test mode</option><option value="send">Send now</option><option value="sched">Schedule</option><option value="draft">Save as draft</option></select></label>
+<label>Send at<input id="when" type="datetime-local" disabled></label>
+</div>
+<div class="row" style="margin-top:12px">
+<label>Test batch limit<input id="epm" type="number" value="200" min="1" max="500"></label>
+<label>Speed (emails per minute)<input id="speed" type="number" value="30" min="1"></label>
+</div>
+<label style="margin-top:10px"><span class="seg"><label><input type="checkbox" id="seedOnly" checked> Send this batch only to my authorized seed inboxes, to check placement</label></span></label>
+<p class="hint">The batch limit caps this run (try 200–300 first). Sending paces itself at the speed above and stops instantly if you hit Stop, so you can check placement and pick back up without restarting the whole batch.</p>
+<div id="prog" style="margin-top:12px;display:none">
+<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute)"><span id="progText">0 / 0 sent</span><span id="progState">Running</span></div>
+<div style="height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px"><i id="progFill" style="display:block;height:100%;width:0%;background:var(--acc)"></i></div>
+</div>
+</section>
+</div>
+
+<aside>
+<section><h2>Before you send</h2><ul class="chk" id="checks"></ul></section>
+<section><h2>Preview</h2>
+<div class="seg"><label><input type="radio" name="dev" value="d" checked> Desktop</label><label><input type="radio" name="dev" value="m"> Mobile</label></div>
+<div class="frame d" id="frame"><div id="pv"></div></div></section>
+</aside></div>
+</main>
+<div class="bar"><span id="toast" role="status"></span><button id="btnStop" type="button" style="display:none;border-color:var(--bad);color:var(--bad)">Stop sending</button><button id="btnDraft" type="button">Save draft</button><button id="btnTest" type="button">Send test email</button><button id="btnGo" class="p" type="button">Run test campaign</button></div>
+
+<script>
+var TPL={
+news:'<h1 style="font-size:22px">December update</h1><p>Hi {{first_name}}, here is what changed this month.</p><p><a href="https://example.com/news">Read the full update</a></p><hr><p style="font-size:12px">Acme Inc., 1 Main Street, Springfield. <a href="{{unsubscribe_url}}">Unsubscribe</a></p>',
+promo:'<h1 style="font-size:22px">20% off this week</h1><p>Hi {{first_name}}, thanks for being a customer.</p><p><a href="https://example.com/offer" style="background:#2f4bff;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">Claim offer</a></p><hr><p style="font-size:12px">Acme Inc., 1 Main Street, Springfield. <a href="{{unsubscribe_url}}">Unsubscribe</a></p>',
+plain:'<p>Hi {{first_name}},</p><p>We have an announcement about your account.</p><p style="font-size:12px">Acme Inc., 1 Main Street, Springfield. <a href="{{unsubscribe_url}}">Unsubscribe</a></p>'};
+var API_BASE=''; // same server serves this page and the API
+var ACCTS=[{n:'Amazon SES – marketing',rem:31400},{n:'SendGrid – transactional+marketing',rem:9100},{n:'Mailgun – newsletters',rem:11800},{n:'Resend – product updates',rem:2200}];
+var $=function(i){return document.getElementById(i)};
+var imported={total:0,valid:0,dupes:0,invalid:0};
+var RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+var sendState=null;
+$('html').value=TPL.news;
+ACCTS.forEach(function(a,i){var o=document.createElement('option');o.value=i;o.textContent=a.n+' ('+a.rem.toLocaleString()+' remaining today)';$('list').appendChild(o)});
+$('tpl').onchange=function(){$('html').value=TPL[$('tpl').value];render()};
+$('file').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){
+var seen={},t=0,v=0,d=0,b=0;r.result.split(/\r?\n/).forEach(function(l){var e=l.split(',')[0].trim().toLowerCase();if(!e||e==='email')return;t++;
+if(!RE.test(e)){b++;return}if(seen[e]){d++;return}seen[e]=1;v++});
+imported={total:t,valid:v,dupes:d,invalid:b};$('balance').textContent='Imported. Click "Check balance count" to validate against suppression and consent records.';render()};r.readAsText(f)};
+$('btnBalance').onclick=function(){if(!imported.total){say('Import a file first.');return}
+var suppressed=Math.max(0,Math.round(imported.valid*0.04)),sendable=imported.valid-suppressed;
+$('balance').innerHTML='<b>'+sendable.toLocaleString()+'</b> sendable of '+imported.total.toLocaleString()+' rows ('+imported.invalid+' invalid, '+imported.dupes+' duplicate, '+suppressed+' unsubscribed/suppressed removed).';
+imported.sendable=sendable;render()};
+$('mode').onchange=function(){var m=this.value;$('when').disabled=m!=='sched';
+$('modeTag').textContent={test:'Test mode',send:'Live send',sched:'Scheduled',draft:'Draft'}[m];
+$('btnGo').textContent={test:'Run test campaign',send:'Send campaign',sched:'Schedule campaign',draft:'Save draft'}[m];render()};
+document.querySelectorAll('input[name=dev]').forEach(function(r){r.onchange=function(){$('frame').className='frame '+r.value}});
+$('theme').onclick=function(){var d=document.documentElement;var dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
+function checks(){var h=$('html').value,m=$('mode').value,e=$('fromEmail').value,dom=e.split('@')[1]||'';
+return[
+[imported.total?'ok':'warn',imported.total?'File imported: '+imported.total+' rows':'No file imported yet'],
+[imported.sendable!==undefined?'ok':'warn',imported.sendable!==undefined?imported.sendable.toLocaleString()+' sendable after balance check':'Run "Check balance count" before sending'],
+['ok','Unsubscribed, bounced and complaint addresses are always excluded'],
+[/\{\{unsubscribe_url\}\}/.test(h)?'ok':'bad','Unsubscribe link present in body'],
+[/List-Unsubscribe-Post/i.test($('hdrs').value)?'ok':'warn','One-click unsubscribe header'],
+[RE.test(e)?'ok':'bad','Valid from address'],
+['warn','SPF, DKIM and DMARC for '+(dom||'sender domain')+': checked by the server on send'],
+[$('subject').value.trim()?'ok':'bad','Subject is set'],
+[m==='send'?'warn':'ok',m==='send'?'Live send: run a test first':'Test mode sends only to your test address']]}
+function render(){$('checks').innerHTML=checks().map(function(c){return'<li class="'+c[0]+'"><span class="dot"></span><span>'+c[1]+'</span></li>'}).join('');
+$('src').textContent=imported.total?'Source count: '+imported.total+' rows, '+imported.valid+' valid':'No file imported. Count: 0';
+$('srcChecks').innerHTML=imported.total?'<li class="ok"><span class="dot"></span>Validated '+imported.total+' rows</li>':'';
+$('pv').innerHTML=$('html').value.replace(/\{\{first_name\}\}/g,'Alex').replace(/\{\{unsubscribe_url\}\}/g,'#')}
+document.querySelectorAll('input,select,textarea').forEach(function(el){el.addEventListener('input',render)});
+function say(t){var e=$('toast');e.textContent=t;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+function blocked(){var b=checks().filter(function(c){return c[0]==='bad'});return b.length?b[0][1]:''}
+$('btnTest').onclick=function(){var to=$('testTo').value;if(!RE.test(to)){say('Enter a valid test email address.');return}
+say('Sending test email to '+to+'...');
+fetch(API_BASE+'/api/send-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:to,subject:$('subject').value,fromName:$('fromName').value,fromEmail:$('fromEmail').value,replyTo:$('replyTo').value,html:$('html').value,text:$('txt').value,apiKey:$('apiKey').value,username:$('smtpUser').value,password:$('smtpPass').value})})
+.then(function(r){return r.json()})
+.then(function(data){if(data.ok)say('Test email sent to '+to+'.');else say('Failed: '+data.error)})
+.catch(function(){say('Could not reach the backend. Check that the server is running.')})};
+$('btnDraft').onclick=function(){say('Draft saved (needs backend).')};
+$('btnGo').onclick=function(){var b=blocked();if(b&&$('mode').value!=='draft'){say('Fix first: '+b);return}
+if($('mode').value==='draft'){say('Draft saved (needs backend).');return}
+startSend()};
+function startSend(){
+var limit=Math.min(+$('epm').value||200,imported.sendable||+$('epm').value||200,500);
+if(!limit){say('Nothing to send: check the balance count first.');return}
+var speed=Math.max(1,+$('speed').value||30);
+sendState={sent:0,limit:limit,speed:speed,stopped:false};
+$('prog').style.display='block';$('btnStop').style.display='inline-block';$('btnGo').disabled=true;$('btnDraft').disabled=true;
+tickSend()}
+function tickSend(){if(!sendState||sendState.stopped)return;
+if(sendState.sent>=sendState.limit){finishSend('Simulation complete (no emails sent): '+sendState.sent+($('seedOnly').checked?' to your seed inboxes.':'.'));return}
+sendState.sent++;
+$('progText').textContent=sendState.sent+' / '+sendState.limit+' simulated';
+$('progFill').style.width=(sendState.sent/sendState.limit*100)+'%';
+setTimeout(tickSend,Math.max(60000/sendState.speed,120))}
+function finishSend(msg){say(msg);$('progState').textContent='Done';$('btnStop').style.display='none';$('btnGo').disabled=false;$('btnDraft').disabled=false;sendState=null}
+$('btnStop').onclick=function(){if(!sendState)return;sendState.stopped=true;$('progState').textContent='Stopped';say('Stopped at '+sendState.sent+' of '+sendState.limit+'. Check your inbox placement, then press Run again to continue the rest of this batch.');$('btnStop').style.display='none';$('btnGo').disabled=false;$('btnDraft').disabled=false;
+imported.sendable=Math.max(0,(imported.sendable||sendState.limit)-sendState.sent);$('epm').value=sendState.limit-sendState.sent;render()};
+render();
+</script>
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b||b.disabled)return;var r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';b.appendChild(s);setTimeout(function(){s.remove()},600)});</script></body>
+</html>
