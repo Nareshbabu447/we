@@ -1,13 +1,20 @@
 const crypto = require('crypto');
 const path = require('path');
+const dns = require('dns').promises;
+const net = require('net');
 const express = require('express');
 const nodemailer = require('nodemailer');
 
 const { APP_USER, APP_PASSWORD, SMTP_HOST, SMTP_PORT = '587', SMTP_USER, SMTP_PASS, PORT = 3001 } = process.env;
-if (!APP_USER || !APP_PASSWORD || !SMTP_HOST) {
-  console.error('Set APP_USER, APP_PASSWORD and SMTP_HOST first.');
+if (!APP_USER || !APP_PASSWORD) {
+  console.error('Set APP_USER and APP_PASSWORD first.');
   process.exit(1);
 }
+
+// Hosts typed in the page must not point at private or local networks
+const blocked = new net.BlockList();
+[['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16],
+  ['172.16.0.0', 12], ['192.168.0.0', 16], ['224.0.0.0', 3]].forEach(([ip, bits]) => blocked.addSubnet(ip, bits));
 
 const app = express();
 const hash = s => crypto.createHash('sha256').update(s).digest();
@@ -34,19 +41,31 @@ app.post('/api/send-test', async (req, res) => {
   if (recent.length >= 10) return res.status(429).json({ ok: false, error: 'Too many tests, wait a minute' });
   recent.push(Date.now());
 
-  const user = b.username || SMTP_USER;
-  const pass = b.password || b.apiKey || SMTP_PASS;
+  const host = String(b.smtpHost || '').trim() || SMTP_HOST;
+  const port = Number(b.smtpPort || SMTP_PORT);
+  const custom = host !== SMTP_HOST;
+  if (!host) return res.status(400).json({ ok: false, error: 'SMTP host needed' });
+  if (![465, 587, 2525].includes(port)) return res.status(400).json({ ok: false, error: 'Port must be 465, 587 or 2525' });
+  // Saved server credentials are only ever sent to the saved host
+  const user = b.username || (custom ? '' : SMTP_USER);
+  const pass = b.password || b.apiKey || (custom ? '' : SMTP_PASS);
   if (!user || !pass) return res.status(400).json({ ok: false, error: 'User name and password or API key needed' });
 
   const fill = s => String(s || '').replace(/\{\{first_name\}\}/g, 'Alex')
     .replace(/\{\{unsubscribe_url\}\}/g, 'https://example.com/unsubscribe');
 
   try {
+    let address = host;
+    if (custom) {
+      ({ address } = await dns.lookup(host, { family: 4 }));
+      if (blocked.check(address)) return res.status(400).json({ ok: false, error: 'SMTP host not allowed' });
+    }
     const transport = nodemailer.createTransport({
-      host: SMTP_HOST,
-      port: Number(SMTP_PORT),
-      secure: Number(SMTP_PORT) === 465,
-      requireTLS: Number(SMTP_PORT) !== 465,
+      host: address,
+      port,
+      secure: port === 465,
+      requireTLS: port !== 465,
+      tls: { servername: host },
       auth: { user, pass }
     });
     await transport.sendMail({
