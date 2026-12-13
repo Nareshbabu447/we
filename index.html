@@ -112,6 +112,8 @@ button.p:after{content:"";position:absolute;inset:0;width:40%;background:linear-
 
 <section><h2>Provider credentials</h2>
 <div class="row">
+<label>SMTP host<input id="smtpHost" placeholder="smtp.example.com" autocomplete="off" spellcheck="false"></label>
+<label>SMTP port<select id="smtpPort"><option>587</option><option>465</option><option>2525</option></select></label>
 <label>API key<input id="apiKey" type="password" autocomplete="off" spellcheck="false"></label>
 <label>User name<input id="smtpUser" autocomplete="off" spellcheck="false"></label>
 <label>Password<input id="smtpPass" type="password" autocomplete="new-password"></label>
@@ -218,10 +220,11 @@ function say(t){var e=$('toast');e.textContent=t;e.classList.remove('pop');void 
 function blocked(){var b=checks().filter(function(c){return c[0]==='bad'});return b.length?b[0][1]:''}
 $('btnTest').onclick=function(){var to=$('testTo').value;if(!RE.test(to)){say('Enter a valid test email address.');return}
 say('Sending test email to '+to+'...');
-fetch(API_BASE+'/api/send-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:to,subject:$('subject').value,fromName:$('fromName').value,fromEmail:$('fromEmail').value,replyTo:$('replyTo').value,html:$('html').value,text:$('txt').value,apiKey:$('apiKey').value,username:$('smtpUser').value,password:$('smtpPass').value})})
-.then(function(r){return r.json()})
-.then(function(data){if(data.ok)say('Test email sent to '+to+'.');else say('Failed: '+data.error)})
-.catch(function(){say('Could not reach the backend. Check that the server is running.')})};
+fetch(API_BASE+'/api/send-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:to,subject:$('subject').value,fromName:$('fromName').value,fromEmail:$('fromEmail').value,replyTo:$('replyTo').value,html:$('html').value,text:$('txt').value,smtpHost:$('smtpHost').value,smtpPort:$('smtpPort').value,apiKey:$('apiKey').value,username:$('smtpUser').value,password:$('smtpPass').value})})
+.then(function(r){return r.text().then(function(t){var data;try{data=JSON.parse(t)}catch(e){
+say(r.status===404||r.status===405?'No backend at this address ('+r.status+'). GitHub Pages cannot run server.js; open your Node server URL.':r.status===401?'Login required: reload the page and sign in.':'Server error '+r.status+'. Check the server logs.');return}
+say(data.ok?'Test email sent to '+to+'.':'Failed: '+data.error)})})
+.catch(function(){say(location.protocol==='file:'?'You opened the file directly. Run "npm start" and open http://localhost:3001 instead.':'No response from the server. Check that it is running.')})};
 $('btnDraft').onclick=function(){say('Draft saved (needs backend).')};
 $('btnGo').onclick=function(){var b=blocked();if(b&&$('mode').value!=='draft'){say('Fix first: '+b);return}
 if($('mode').value==='draft'){say('Draft saved (needs backend).');return}
